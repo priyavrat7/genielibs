@@ -37,3 +37,15 @@ igmp.maker.outputs[ShowIgmpGroupsDetail]["{'vrf':'zEmptyVRF'}"] = {}
 
 igmp.learn()
 print('learn() succeeded, no crash:', igmp.info)
+
+# Ran this file to reproduce the error:
+
+""" priv@privbook genielibs {fix-igmp-vrf-keyerror}? $ python repro_186.py
+Traceback (most recent call last):
+  File "/Users/priv/Codes_On_Git/CiscoFork/genielibs/repro_186.py", line 38, in <module>
+    igmp.learn()
+    ~~~~~~~~~~^^
+  File "/Users/priv/Codes_On_Git/CiscoFork/genielibs/pkgs/ops-pkg/src/genie/libs/ops/igmp/iosxr/igmp.py", line 201, in learn
+    if 'interfaces' not in self.info['vrfs'][vrf]:
+                           ~~~~~~~~~~~~~~~~~^^^^^
+KeyError: 'zEmptyVRF' """
