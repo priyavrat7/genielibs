@@ -197,6 +197,9 @@ class Igmp(Base):
 
             if 'vrfs' not in self.info:
                 continue
+
+            if vrf not in self.info['vrfs']:
+                continue
             
             if 'interfaces' not in self.info['vrfs'][vrf]:
                 continue
